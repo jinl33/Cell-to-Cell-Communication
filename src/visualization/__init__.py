@@ -1,0 +1,1 @@
+"""Publication-oriented attention visualization helpers."""

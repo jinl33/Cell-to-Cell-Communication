@@ -8,20 +8,22 @@ Saves figures to results/figures/:
 
 Run with: ./cpdb/bin/python3 scripts/visualize_results.py
 """
+from __future__ import annotations
+
 import os
-import math
-import pandas as pd
+
 import matplotlib.pyplot as plt
+import pandas as pd
 
 try:
     import seaborn as sns
     sns.set(style="whitegrid")
-except Exception:
+except ImportError:
     sns = None
 
 try:
     import networkx as nx
-except Exception:
+except ImportError:
     nx = None
 
 
@@ -72,7 +74,7 @@ def plot_training_curves(history_csv: str):
     return [out1, out2]
 
 
-def plot_metrics_comparison(metrics_csv: str, benchmarks_csv: str = None):
+def plot_metrics_comparison(metrics_csv: str, benchmarks_csv: str | None = None):
     metrics = pd.read_csv(metrics_csv)
     # metrics expected: model,pr_auc,roc_auc,f1,recall,precision
     metrics = metrics.set_index('model')
@@ -134,7 +136,7 @@ def plot_network_sample(edge_csv: str, top_n: int = 30):
     plt.figure(figsize=(12, 9))
     try:
         pos = nx.spring_layout(G, k=0.5, seed=42)
-    except Exception:
+    except nx.NetworkXException:
         pos = nx.kamada_kawai_layout(G)
 
     # node sizes by degree

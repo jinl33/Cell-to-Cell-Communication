@@ -16,12 +16,12 @@ Output files:
 - data_summary_statistics.csv (summary statistics)
 """
 
-import scanpy as sc
-import pandas as pd
-import numpy as np
 import json
-from pathlib import Path
 import logging
+from pathlib import Path
+
+import pandas as pd
+import scanpy as sc
 
 # Setup logging
 logging.basicConfig(
@@ -159,7 +159,7 @@ def save_outputs(adata, interactions_summary, protein_summary, uns_metadata):
     metadata_file = 'results/dataset_metadata.json'
     with open(metadata_file, 'w') as f:
         json.dump(uns_metadata, f, indent=2, default=str)
-    logger.info(f"✓ Saved dataset_metadata.json")
+    logger.info("✓ Saved dataset_metadata.json")
     
     # 5. Create summary statistics
     logger.info("\n=== Summary Statistics ===")
@@ -194,7 +194,7 @@ def save_outputs(adata, interactions_summary, protein_summary, uns_metadata):
     
     stats_df = pd.DataFrame(stats)
     stats_df.to_csv('results/data_summary_statistics.csv', index=False)
-    logger.info(f"✓ Saved data_summary_statistics.csv")
+    logger.info("✓ Saved data_summary_statistics.csv")
     
     print("\n" + "="*60)
     print("SUMMARY STATISTICS")
@@ -416,7 +416,7 @@ def main():
         )
         
         # Save outputs
-        stats_df = save_outputs(adata_combined, interactions_summary, protein_summary, metadata)
+        save_outputs(adata_combined, interactions_summary, protein_summary, metadata)
         
         # Create analysis guide
         create_analysis_guide()

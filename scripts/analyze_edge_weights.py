@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Analyze edge weight distribution and suggest improvements."""
 
-import pandas as pd
-import numpy as np
-import matplotlib.pyplot as plt
 import os
+
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
 
 def analyze_weights(csv_path='results/integration_table_weighted.csv', weight_col='combined_weight_norm'):
     """Analyze edge weight distribution."""
@@ -16,7 +18,7 @@ def analyze_weights(csv_path='results/integration_table_weighted.csv', weight_co
     print(f"  Mean: {weights.mean():.6f}")
     print(f"  Std: {weights.std():.6f}")
     print(f"  Min: {weights.min():.6f}, Max: {weights.max():.6f}")
-    print(f"  Percentiles:")
+    print("  Percentiles:")
     print(f"    1%={np.percentile(weights, 1):.6f}")
     print(f"    5%={np.percentile(weights, 5):.6f}")
     print(f"    25%={np.percentile(weights, 25):.6f}")
@@ -30,7 +32,7 @@ def analyze_weights(csv_path='results/integration_table_weighted.csv', weight_co
     
     # Plot distribution
     os.makedirs('results/figures', exist_ok=True)
-    fig, axes = plt.subplots(2, 2, figsize=(14, 10))
+    _fig, axes = plt.subplots(2, 2, figsize=(14, 10))
     
     # Raw histogram
     axes[0, 0].hist(weights, bins=100, edgecolor='k', alpha=0.7)
